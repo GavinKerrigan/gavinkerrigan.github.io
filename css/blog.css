@@ -68,12 +68,22 @@ h1 {
   margin-right: 16px;
 }
 .front-matter {
-  padding: 20px 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  padding-top: 20px;
+  color: #1f2430;
+}
+.front-matter h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
 }
 .front-matter h4 {
   font-family: -apple-system, Helvetica, arial, sans-serif;
+}
+.front-matter .date {
+  margin: 0;
+  font-size: 14px;
+  color: #606776;
 }
 .front-matter .bylines .byline {
   margin-right: 20px;
@@ -94,11 +104,26 @@ h1 {
   line-height: 1.6em;
 }
 .article {
-  font-size: 15px;
-  line-height: 1.6em;
-  color: rgba(0, 0, 0, 0.8);
-  margin-top: 50px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #1f2430;
+  margin-top: 40px;
   margin-bottom: 50px;
+}
+.article a {
+  color: #3457c9;
+  text-decoration-color: rgba(52, 87, 201, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.article a:hover {
+  text-decoration-color: currentColor;
+}
+.article img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 2em auto;
 }
 .article blockquote {
   margin: 0;
@@ -106,11 +131,17 @@ h1 {
   color: #777;
   border-left: 0.25em solid #ddd;
 }
+.article h2,
+.article h3 {
+  font-weight: 600;
+  line-height: 1.3;
+}
 .article h2 {
-  font-size: 26px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
-  padding-bottom: 1rem;
-  padding-top: 1em;
+  font-size: 1.4rem;
+  margin: 2em 0 0.5em;
+}
+.article h3 {
+  font-size: 1.1rem;
 }
 .article .figure {
   border-top: 1px solid hsla(0, 0%, 0%, 0.2);
@@ -143,9 +174,6 @@ h1 {
   border-top: 1px solid rgba(0, 0, 0, 0.7);
   margin: 33px auto;
   width: 70px;
-}
-#bibliography {
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
 }
 #bibliography ol.bibliography {
   padding-left: 15px;

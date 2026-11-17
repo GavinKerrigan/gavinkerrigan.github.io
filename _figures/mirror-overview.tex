@@ -1,0 +1,42 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{positioning,arrows.meta}
+
+% Grey subtitle line inside a box
+\newcommand{\sub}[1]{{\footnotesize\color{black!60}#1}}
+
+\tikzset{
+  box/.style={draw, rounded corners=3pt, align=center, font=\small,
+              minimum width=4.4cm, minimum height=1.25cm, line width=0.4pt},
+  root/.style={box, fill=gray!10,   draw=gray!60},
+  obj/.style ={box, fill=violet!8,  draw=violet!60},
+  alg/.style ={box, fill=teal!8,    draw=teal!60},
+  arr/.style ={-{Stealth[length=1.8mm]}, line width=0.4pt, black!70},
+}
+
+\begin{document}
+\begin{tikzpicture}[node distance=1.2cm and 0.7cm]
+
+  % phi
+  \node[root] (phi) {$\phi$ strictly convex\\ \sub{entropy: $\sum_i x_i \log x_i$}};
+
+  % objects built from phi
+  \node[obj, below=of phi] (mir) {Mirror map $\nabla\phi$\\ \sub{entropy: $\log x + 1$}};
+  \node[obj, left=of mir]  (div) {Divergence $D_\phi$\\ \sub{entropy: $\mathrm{KL}$}};
+  \node[obj, right=of mir] (met) {Metric $\nabla^2\phi$\\ \sub{entropy: Fisher--Rao}};
+
+  % algorithms / dynamics
+  \node[alg, below=of div] (prox)  {Proximal step\\ \sub{$\arg\min_x\, \langle \nabla f, x\rangle + D_\phi(x, x_t)/\eta$}};
+  \node[alg, below=of mir] (mstep) {Mirror step\\ \sub{$\nabla\phi(x') = \nabla\phi(x) - \eta \nabla f(x)$}};
+  \node[alg, below=of met] (flow)  {Gradient flow\\ \sub{$\dot x = -(\nabla^2\phi)^{-1} \nabla f$}};
+
+  % arrows
+  \draw[arr] (phi) -- (div.north);
+  \draw[arr] (phi) -- (mir);
+  \draw[arr] (phi) -- (met.north);
+  \draw[arr] (div) -- (prox);
+  \draw[arr] (mir) -- (mstep);
+  \draw[arr] (met) -- (flow);
+
+\end{tikzpicture}
+\end{document}

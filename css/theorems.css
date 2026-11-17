@@ -1,102 +1,75 @@
 :root {
-    --top: 2em;
-    --bottom: 0em;
-    --bg: lavender;
+    --bg: #eef1fb;
+    --muted: #606776;
 }
 
-.theorem {
-    margin-top: var(--top);
-    font-style: italic;
-    counter-increment: theorem;
+.theorem, .lemma, .proposition, .corollary, .definition, .example {
+    margin: 1.5em 0 1em;
+    padding: 0.9em 1.2em;
+    border-radius: 8px;
     background: var(--bg);
-}
-.theorem:before {
-    content: 'Theorem 'counter(theorem)'.';
-    font-weight: bold;
-    font-style: normal;
-    display: block;
-}
-.theorem[name]:before {
-    content: 'Theorem 'counter(theorem)' (' attr(name) ').';
-    font-weight: bold;
-    font-style: normal;
-    display: block;
-}
-.lemma {
-    margin-top: var(--top);
     font-style: italic;
-    counter-increment: lemma;
-    background: var(--bg);
+    overflow-x: auto;
 }
-.lemma:before {
-    content: 'Lemma 'counter(lemma)'.';
-    font-weight: bold;
-    font-style: normal;
+.definition, .example { font-style: normal; }
+:is(.theorem, .lemma, .proposition, .corollary, .definition, .example) > p:first-child { margin-top: 0; }
+:is(.theorem, .lemma, .proposition, .corollary, .definition, .example) > p:last-child { margin-bottom: 0; }
+
+.theorem { counter-increment: theorem; }
+.lemma { counter-increment: lemma; }
+.proposition { counter-increment: prop; }
+.corollary { counter-increment: corollary; }
+.definition { counter-increment: definition; }
+.example { counter-increment: example; }
+
+.theorem:before { content: 'Theorem ' counter(theorem) '.'; }
+.theorem[name]:before { content: 'Theorem ' counter(theorem) ' (' attr(name) ').'; }
+.lemma:before { content: 'Lemma ' counter(lemma) '.'; }
+.lemma[name]:before { content: 'Lemma ' counter(lemma) ' (' attr(name) ').'; }
+.proposition:before { content: 'Proposition ' counter(prop) '.'; }
+.proposition[name]:before { content: 'Proposition ' counter(prop) ' (' attr(name) ').'; }
+.corollary:before { content: 'Corollary ' counter(corollary) '.'; }
+.corollary[name]:before { content: 'Corollary ' counter(corollary) ' (' attr(name) ').'; }
+.definition:before { content: 'Definition ' counter(definition) '.'; }
+.definition[name]:before { content: 'Definition ' counter(definition) ' (' attr(name) ').'; }
+.example:before { content: 'Example ' counter(example) '.'; }
+.example[name]:before { content: 'Example ' counter(example) ' (' attr(name) ').'; }
+
+.theorem:before, .lemma:before, .proposition:before, .corollary:before, .definition:before, .example:before {
     display: block;
-}
-.lemma[name]:before {
-    content: 'Lemma 'counter(lemma)' (' attr(name) ').';
-    font-weight: bold;
+    margin-bottom: 0.3em;
+    font-weight: 600;
     font-style: normal;
-    display: block;
 }
+
 .proof {
-    margin-top: 0em;
-    margin-bottom: 1em;
-    font-style: normal;
-    display: block;
+    width: fit-content;
+    margin: 0 0 1em;
+    padding: 0.5em 1.2em;
+    border-radius: 8px;
+    background: #f3f4f6;
+    overflow-x: auto;
+}
+.proof[open] {
+    width: auto;
+}
+.proof[open] summary {
+    margin-bottom: 0.3em;
 }
 .proof summary {
-    font-style: italic; /* Italicize the "Proof." label */
-    display: inline-block;
-    cursor: pointer; /* Change cursor to pointer for better UX */
+    font-style: italic;
+    display: block;
+    cursor: pointer;
 }
 .proof summary::after {
-  content: '►';
+    content: ' ▸';
+    color: var(--muted);
 }
 .proof[open] summary::after {
-  content: "▼";
+    content: ' ▾';
 }
 .proof[open]::after {
-    content: "\25FC"; /* Decorative square */
-    float: right; /* Align it to the right */
-    margin-top: 0.5em; /* Add some spacing from the content above */
-    margin-bottom: 2em
-}
-
-.definition {
-    margin-top: var(--top);
-    font-style: normal;
-    counter-increment: definition;
-    background: var(--bg);
-}
-.definition:before {
-    content: 'Definition 'counter(definition)'.';
-    font-weight: bold;
-    font-style: normal;
+    content: "\25FC";
     display: block;
-}
-.definition[name]:before {
-    content: 'Definition 'counter(definition)' (' attr(name) ').';
-    font-weight: bold;
-    font-style: normal;
-    display: block;
-}
-.proposition {
-    margin-top: var(--top);
-    font-style: italic;
-    counter-increment: prop;
-    background: var(--bg);
-}
-.proposition:before {
-    content: 'Proposition 'counter(prop)'.';
-    font-weight: bold;
-    font-style: normal;
-    display: block;
-}
-.proposition[name]:before {
-    content: 'Proposition 'counter(prop)' (' attr(name) ').';
-    font-weight: bold;
-    font-style: normal;
-    display: block;
+    text-align: right;
 }

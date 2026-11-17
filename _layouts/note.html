@@ -23,14 +23,8 @@
     <div class='front-matter'>
         <div class='wrap'>
             <h1>{{ page.title }}</h1>
-            <h4>{{ page.subtitle }}</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <h3>Published</h3>
-                    <p>{{ page.date |  date: '%d %B %Y' }}</p>
-                </div>
-            </div>
-            <div class='clear'></div>
+            {% if page.subtitle %}<h4>{{ page.subtitle }}</h4>{% endif %}
+            <p class='date'>{{ page.date | date: '%d %B %Y' }}</p>
         </div>
     </div>
     <div class='wrap article'>
@@ -49,7 +43,6 @@
 	  {% endif %}
         </div>
     </div>
-</div>
 </div>
 </body>
 </html>
